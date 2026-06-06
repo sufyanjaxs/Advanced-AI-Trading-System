@@ -1,0 +1,55 @@
+site_name: Advanced AI Trading System
+site_description: Enterprise-grade algorithmic trading platform with AI/ML capabilities
+site_author: Quantum Trading Team
+site_url: https://sufyanjaxs.github.io/Advanced-AI-Trading-System/
+repo_url: https://github.com/sufyanjaxs/Advanced-AI-Trading-System
+repo_name: sufyanjaxs/Advanced-AI-Trading-System
+
+theme:
+  name: material
+  palette:
+    primary: indigo
+    accent: blue
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/sufyanjaxs
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.details
+  - admonition
+  - footnotes
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Architecture: architecture.md
+  - Quick Start: quickstart.md
+  - Modules:
+    - Market Data Engine: modules/data_engine.md
+    - Machine Learning Engine: modules/ml_engine.md
+    - Quantitative Analysis: modules/quant.md
+    - Signal Generation: modules/signals.md
+    - Risk Management: modules/risk.md
+    - Backtesting: modules/backtesting.md
+    - Live Trading: modules/live_trading.md
+    - Dashboard: modules/dashboard.md
+    - Reporting: modules/reporting.md
+    - Explainable AI: modules/xai.md
+  - API Reference: api.md
+  - Deployment: deployment.md
+  - Configuration: configuration.md
