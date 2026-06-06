@@ -1,0 +1,131 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "quantum-trading-system"
+version = "1.0.0"
+description = "Enterprise-grade algorithmic trading platform with AI/ML capabilities"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+    { name = "Quantum Trading Team", email = "team@quantumtrading.io" },
+]
+
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scipy>=1.11",
+    "scikit-learn>=1.3",
+    "xgboost>=2.0",
+    "lightgbm>=4.1",
+    "catboost>=1.2",
+    "torch>=2.1",
+    "pytorch-forecasting>=0.10",
+    "stable-baselines3>=2.1",
+    "gym>=0.29",
+    "gymnasium>=0.29",
+    "ta>=0.10",
+    "statsmodels>=0.14",
+    "arch>=6.0",
+    "fastapi>=0.104",
+    "uvicorn[standard]>=0.24",
+    "streamlit>=1.28",
+    "plotly>=5.17",
+    "dash>=2.14",
+    "websockets>=12",
+    "ccxt>=4.1",
+    "aiohttp>=3.9",
+    "asyncpg>=0.29",
+    "redis>=5.0",
+    "sqlalchemy>=2.0",
+    "alembic>=1.12",
+    "pydantic>=2.5",
+    "pydantic-settings>=2.1",
+    "python-dotenv>=1.0",
+    "cryptography>=41",
+    "python-jose[cryptography]>=3.3",
+    "passlib[bcrypt]>=1.7",
+    "loguru>=0.7",
+    "rich>=13.7",
+    "tabulate>=0.9",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "networkx>=3.2",
+    "joblib>=1.3",
+    "orjson>=3.9",
+    "python-multipart>=0.0.6",
+    "pytest>=7.4",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=4.1",
+    "pytest-xdist>=3.5",
+    "hypothesis>=6.92",
+    "mypy>=1.7",
+    "ruff>=0.1",
+    "pre-commit>=3.5",
+    "docker>=6.1",
+    "kubernetes>=28.1",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "torch>=2.1",
+    "cupy>=12.0",
+    "numba>=0.58",
+    "cudf>=23.10",
+]
+dev = [
+    "pytest>=7.4",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=4.1",
+    "mypy>=1.7",
+    "ruff>=0.1",
+    "pre-commit>=3.5",
+]
+docs = [
+    "mkdocs>=1.5",
+    "mkdocs-material>=9.4",
+    "mkdocstrings[python]>=0.24",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM", "ARG", "C4", "ISC", "ICN"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_return_any = true
+no_implicit_reexport = true
+
+[tool.pytest.ini_options]
+minversion = "7.4"
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+asyncio_mode = "auto"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["*/tests/*", "*/test_*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]

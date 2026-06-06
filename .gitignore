@@ -1,0 +1,68 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+.pytest_cache/
+.coverage
+htmlcov/
+*.coverage
+.coverage.*
+
+# Virtual Environment
+venv/
+.venv/
+env/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Project Data
+data/raw/*
+data/processed/*
+data/models/*
+!data/models/.gitkeep
+logs/*
+!logs/.gitkeep
+reports/*
+!reports/.gitkeep
+
+# Notebooks
+notebooks/.ipynb_checkpoints/
+
+# Docker
+docker/.env
+
+# Secrets
+**/secrets.yml
+**/secrets.yaml
+*.key
+*.pem
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# ML
+*.h5
+*.pth
+*.pt
+*.pkl
+*.joblib
+
+# Large files
+*.csv
+*.parquet
+*.feather
+*.hdf5
+*.npy
+*.npz

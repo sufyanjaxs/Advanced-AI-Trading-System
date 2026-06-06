@@ -1,0 +1,80 @@
+# Advanced AI Trading System - Configuration
+
+environment: "development"
+
+logging:
+  level: "INFO"
+  directory: "logs"
+  max_file_size_mb: 100
+  backup_count: 10
+
+trading:
+  initial_capital: 100000.0
+  max_position_pct: 0.10
+  max_leverage: 2.0
+  min_confidence: 0.6
+
+risk:
+  max_drawdown: 0.20
+  max_daily_loss: 0.05
+  max_consecutive_losses: 5
+  kelly_fraction: 0.25
+  stop_loss_atr: 2.0
+  take_profit_atr: 3.0
+  var_confidence: 0.95
+
+data:
+  providers:
+    - type: "simulated"
+      symbols:
+        - "BTC/USD"
+        - "ETH/USD"
+        - "SOL/USD"
+  tick_interval_seconds: 1
+  ohlcv_intervals:
+    - "1m"
+    - "5m"
+    - "15m"
+    - "1h"
+    - "4h"
+    - "1d"
+
+ml:
+  models:
+    traditional:
+      - "xgboost"
+      - "lightgbm"
+      - "random_forest"
+    deep_learning:
+      - "lstm"
+      - "transformer"
+    reinforcement:
+      - "ppo"
+  retrain_interval_hours: 24
+  early_stop_patience: 10
+  batch_size: 64
+  learning_rate: 0.001
+
+features:
+  technical: true
+  statistical: true
+  sentiment: false
+  microstructure: false
+  scaler: "standard"
+
+backtest:
+  commission_pct: 0.001
+  slippage_pct: 0.0005
+  walk_forward_window: 252
+  walk_forward_step: 63
+
+dashboard:
+  host: "0.0.0.0"
+  port: 8000
+  refresh_interval: 5
+
+reporting:
+  generate_daily: true
+  generate_weekly: true
+  generate_monthly: true
+  output_dir: "reports"
